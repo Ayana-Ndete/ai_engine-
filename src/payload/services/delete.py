@@ -1,5 +1,5 @@
-from payload.model import Payload, PayloadDelete, PayloadOutput
-from database.config import Session
+from payload.model import Payload, PayloadDelete
+from sqlalchemy.orm import Session
 from fastapi import HTTPException
 
 def delete_payload(db:Session, payload_delete:PayloadDelete) :

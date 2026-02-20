@@ -1,5 +1,5 @@
 from prompt.model import Prompt, PromptUpdate
-from database.config import Session
+from sqlalchemy.orm import Session
 from fastapi import HTTPException
 def prompt_update(db:Session, prompt_update:PromptUpdate):
     prompt = db.query(Prompt).filter(Prompt.id == prompt_update.id).first()

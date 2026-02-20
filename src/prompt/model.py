@@ -1,8 +1,10 @@
 
-from pydantic.v1 import BaseModel
-from sqlalchemy import JSON, Column, ForeignKey, Integer, String,Integer
-from sqlalchemy.orm import relationship
+import datetime
 
+from pydantic.v1 import BaseModel
+from sqlalchemy import JSON, Boolean, Column, ForeignKey, Integer, String,Integer, func
+from sqlalchemy.orm import relationship
+from datetime import datetime
 from database.config import Base
 
 
@@ -15,9 +17,10 @@ class Prompt(Base):
     project_id = Column(Integer, ForeignKey("system.project.id"), nullable=False)
     payload_id = Column(Integer, ForeignKey("system.payload.id"), nullable=False)
     data = Column(String , nullable=False)
+    created_at = Column(String, default=func.now())
     projects = relationship("project", back_populates="prompts" )
     payloads = relationship("payload", back_populates="prompts") 
-    deleted = Column(bool, default=False)
+    deleted = Column(Boolean, default=False)
 
 class PromptCreate(BaseModel):
     name: str
@@ -45,6 +48,6 @@ class PromptOutput(BaseModel):
     
 
     class Config:
-        orm_mode = True                    
+        from_attributes = True                    
   
 

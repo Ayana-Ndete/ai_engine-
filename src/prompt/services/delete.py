@@ -1,5 +1,5 @@
 from prompt.model import Prompt, PromptDelete
-from database.config import Session
+from sqlalchemy.orm import Session
 from fastapi import HTTPException
 
 def delete_prompt(db:Session, prompt_delete:PromptDelete):

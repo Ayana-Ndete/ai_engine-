@@ -1,5 +1,6 @@
 from pydantic import BaseModel
-from sqlalchemy import Column, Integer, String, ForeignKey
+from sqlalchemy import Boolean, Column, Integer, String, ForeignKey, func 
+from datetime import datetime
 from sqlalchemy.orm import relationship
 from database.config import Base
 
@@ -12,10 +13,10 @@ class Project(Base):
     name = Column(String , nullable=False)
     description = Column(String)
     prompt_id = Column(Integer, ForeignKey("system.prompt.id"), nullable=False)
-    created_at = Column(String).datetime.now()
+    created_at = Column(String, default=func.now())
     prompts = relationship("prompt", back_populates="projects" , cascade="all, delete-orphan")
     payloads = relationship("payload", back_populates="projects" , cascade="all, delete-orphan")    
-    deleted = Column(bool, default=False)
+    deleted = Column(Boolean, default=False)
 
 class ProjectCreate(BaseModel):
     name: str
@@ -37,5 +38,5 @@ class ProjectOutput(BaseModel):
     prompt_id: int
 
     class Config:
-        orm_mode = True 
+         from_attributes = True
         

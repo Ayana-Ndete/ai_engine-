@@ -1,5 +1,5 @@
 from payload.model import Payload, PayloadUpdate
-from database.config import Session
+from sqlalchemy.orm import  Session
 from fastapi import HTTPException   
 
 def update_payload(db:Session, payload_update:PayloadUpdate):

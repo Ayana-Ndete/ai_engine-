@@ -1,5 +1,5 @@
 from project.model import Project, ProjectUpdate
-from database.config import Session
+from sqlalchemy.orm import Session
 from fastapi import HTTPException   
 
 def update_project(db:Session, project_update:ProjectUpdate):
@@ -16,7 +16,7 @@ def update_project(db:Session, project_update:ProjectUpdate):
 
     db.commit()
     db.refresh(project)
-    
+
     return project
 
 

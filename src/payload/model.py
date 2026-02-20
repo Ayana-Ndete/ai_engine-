@@ -1,4 +1,4 @@
-from sqlalchemy import JSON, Column, Integer, String, ForeignKey , JSON
+from sqlalchemy import JSON, Boolean, Column, Integer, String, ForeignKey , JSON
 from database.config import Base 
 from pydantic.v1 import BaseModel
 
@@ -11,6 +11,8 @@ class Payload(Base):
     id = Column(Integer, primary_key=True)
     data = Column(JSON , nullable=False)
     prompt_id = Column(Integer, ForeignKey("system.prompt.id"))
+    deleted = Column(Boolean, default=False)
+
 
 class PayloadCreate(BaseModel):
     data: dict
@@ -28,5 +30,8 @@ class PayloadOutput(BaseModel):
     data: dict
     prompt_id: int
 
+
     class Config:
-        orm_mode = True
+        from_attributes = True
+
+        

@@ -1,6 +1,7 @@
 from fastapi import Depends
+from sqlalchemy.orm import Session
 from sqlalchemy import Column, Integer, String, JSON
-from database.config import Base, Session
+from database.config import Base
 from payload.model import Payload, PayloadCreate, PayloadOutput
 
 def create_payload(db:Session , payload:PayloadCreate):

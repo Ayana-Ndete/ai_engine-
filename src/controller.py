@@ -9,11 +9,12 @@ from prompt.services.update import prompt_update
 from prompt.services.delete import delete_prompt    
 from enum import Enum
 from fastapi import APIRouter, Depends, HTTPException
-from database.config import Session, get_db
+from sqlalchemy.orm import Session
+from database.config import get_db
 
 router = APIRouter(
-    prefix="/setup",
-    tags=["setup"]
+    prefix="/execute",
+    tags=["execute"]
 )
 
 @router.post("/{domain}/{operation} ")

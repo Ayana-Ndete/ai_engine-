@@ -1,6 +1,7 @@
 from fastapi import Depends
 from sqlalchemy import Column, Integer, String, JSON
-from database.config import Base, Session
+from database.config import Base
+from sqlalchemy.orm import Session
 from project.model import Project, ProjectCreate, ProjectOutput 
 
 def create_project(db:Session , project:ProjectCreate):

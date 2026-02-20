@@ -1,5 +1,5 @@
 from  project.model import Project, ProjectDelete
-from database.config import Session
+from sqlalchemy.orm import Session
 from fastapi import HTTPException   
 
 def delete_project(db:Session , project_delete:ProjectDelete):
