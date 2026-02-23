@@ -4,8 +4,7 @@ from sqlalchemy.orm import declarative_base , sessionmaker
 SQLALCHEMY_DATABASE_URL = "postgresql+psycopg2://ai_admin:ai_admin@127.0.0.1:5432/llama_db"
 
 engine = create_engine(SQLALCHEMY_DATABASE_URL,
-                       connect_args= {"options": "-csearch_path=schema_data"}
-)
+                       connect_args= {"options": "-csearch_path=system"})
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 

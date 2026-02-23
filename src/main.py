@@ -1,10 +1,8 @@
 from fastapi import FastAPI
-from controller import router as execute_router
-
-
+from .routers import default
 app = FastAPI()
 
-app.include_router(execute_router)
+app.include_router(default.router, prefix="/api", tags=["api"])
 
 
 @app.middleware("http")
@@ -13,3 +11,8 @@ async def log_request(request, call_next):
     response = await call_next(request)
     print(f"Response status: {response.status_code}")
     return response
+
+
+@app.get("/health")
+async def root():
+    return {"status": "Running"}
