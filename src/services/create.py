@@ -1,6 +1,5 @@
 from fastapi import Depends
 from sqlalchemy import Column, Integer, String, JSON
-from typer import models
 from ..services.audit import log_audit
 from ..database.config import Base
 from sqlalchemy.orm import Session
