@@ -1,5 +1,6 @@
 from sqlalchemy import JSON, Boolean, Column, Integer, String, ForeignKey , JSON
-from pydantic.v1 import BaseModel
+from pydantic  import BaseModel, ConfigDict
+from ..constants import SAEnum, ProcessStatus
 
 from ..database.config import Base
 
@@ -7,14 +8,22 @@ class Payload(Base):
     __tablename__="payload"
     __table_args__ = {"schema": "system"}
     id = Column(Integer, primary_key=True)
-    data = Column(JSON , nullable=False)
+    data = Column(String , nullable=False)
     prompt_id = Column(Integer, ForeignKey("system.prompt.id"))
+    status = Column(
+        SAEnum(ProcessStatus),
+        default=ProcessStatus.pending,
+    )
     deleted = Column(Boolean, default=False)
+    callback_url = Column(String, nullable=True)
+
 
 
 class PayloadCreate(BaseModel):
     data: dict
     prompt_id: int
+    status: ProcessStatus
+    callback_url: str | None = None
 
 class PayloadUpdate(BaseModel):
     data: dict | None = None
@@ -27,9 +36,9 @@ class PayloadOutput(BaseModel):
     id: int
     data: dict
     prompt_id: int
-
+    status: ProcessStatus
 
     class Config:
-        from_attributes = True
+            model_config = ConfigDict(from_attributes=True)
 
         

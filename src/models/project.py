@@ -1,10 +1,10 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from sqlalchemy import Boolean, Column, Integer, String, ForeignKey, func 
 from datetime import datetime
 from sqlalchemy.orm import relationship
 from ..database.config import Base
 
-# creating the tbles in the database
+# creating the tables in the database
 
 class Project(Base):
     __tablename__ = "project"
@@ -18,12 +18,11 @@ class Project(Base):
 class ProjectCreate(BaseModel):
     name: str
     description: str
-    prompt_id: int
 
 class ProjectUpdate(BaseModel):
+    id: int
     name: str | None = None
     description: str | None = None
-    prompt_id: int | None = None
 
 class ProjectDelete(BaseModel):
     id: int
@@ -32,8 +31,7 @@ class ProjectOutput(BaseModel):
     id: int
     name: str
     description: str
-    prompt_id: int
 
     class Config:
-         from_attributes = True
+             model_config = ConfigDict(from_attributes=True)
         

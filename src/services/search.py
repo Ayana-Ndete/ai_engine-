@@ -3,15 +3,37 @@ from ..models.project import Project
 from ..models.payload import Payload
 from ..models.prompt import Prompt
 
+class SearchDTO:
+    query: str
+    page: int = 1
+    page_size: int = 10
+    
 # search for a prompt by n
-def search_prompt(db:Session, query:str):
-    return db.query(Prompt).filter(Prompt.name.contains(query)).all()
+def search_prompt(db:Session, payload:SearchDTO):
+    query = payload['query']
+    page = payload.get('page', 1)
+    page_size = payload.get('page_size', 10)    
+    return {
+        "returning all ": db.query(Prompt).all(),
+        "results": db.query(Prompt).filter(Prompt.name.ilike(f"%{query}%")).all()
+    }
 
 # search for a project by name
-def search_project(db:Session, query:str):
-    return db.query(Project).filter(Project.name.contains(query)).all()
+def search_project(db:Session, payload:SearchDTO):
+    query = payload['query']
+    page = payload.get('page', 1)
+    page_size = payload.get('page_size', 10)    
+    return{
+        "returning all ": db.query(Project).all(),
+        "results": db.query(Project).filter(Project.name.ilike(f"%{query}%")).all()
+    }
 
 # search for a payload by data
-def search_payload(db:Session, query:str):
-    return db.query(Payload).filter(Payload.data.contains(query)).all()
-
+def search_payload(db:Session, payload:SearchDTO):
+    query = payload['query']
+    page = payload.get('page', 1)
+    page_size = payload.get('page_size', 10)                
+    return{ 
+        "returning all ": db.query(Payload).all(),
+        "results": db.query(Payload).filter(Payload.data.ilike(f"%{query}%")).all()
+    }

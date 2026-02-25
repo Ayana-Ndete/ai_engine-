@@ -1,7 +1,7 @@
 
 import datetime
 
-from pydantic.v1 import BaseModel
+from pydantic  import BaseModel, ConfigDict
 from sqlalchemy import  Boolean, Column, ForeignKey, Integer, String,Integer, func
 from sqlalchemy.orm import relationship
 from datetime import datetime
@@ -22,6 +22,7 @@ class Prompt(Base):
 
 class PromptCreate(BaseModel):
     name: str
+    output_format: dict
     description: str
     project_id: int
     data: str
@@ -29,8 +30,8 @@ class PromptCreate(BaseModel):
 class PromptUpdate(BaseModel):
     name: str
     description: str | None = None
-    project_id: int | None = None
-    data: str | None = None
+    project_id: int
+    data: str  
 
 class PromptDelete(BaseModel):
     id: int
@@ -38,13 +39,13 @@ class PromptDelete(BaseModel):
 class PromptOutput(BaseModel):
     id: int
     name:str
-    description: str
+    description: str | None = None
     output_format: dict
     project_id: int
     data: str
     
 
     class Config:
-        from_attributes = True                    
+            model_config = ConfigDict(from_attributes=True)                  
   
 
