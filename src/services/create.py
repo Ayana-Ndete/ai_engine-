@@ -1,11 +1,11 @@
 from fastapi import Depends
-from rich.prompt import Prompt
 from sqlalchemy import Column, Integer, String, JSON
 from typer import models
 from ..services.audit import log_audit
 from ..database.config import Base
 from sqlalchemy.orm import Session
 from ..models.payload import Payload, PayloadCreate
+from ..models.prompt import Prompt, PromptCreate
 from ..constants import  Operation, Domain
 from ..models.project import Project, ProjectCreate
 from ..models.prompt import Prompt   
