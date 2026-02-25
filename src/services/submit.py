@@ -1,4 +1,3 @@
-from typer import prompt
 
 from ..models.prompt import Prompt, PromptCreate
 from fastapi import HTTPException
