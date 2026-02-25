@@ -24,7 +24,7 @@ class PayloadCreate(BaseModel):
     data: dict
     prompt_id: int
     status: ProcessStatus
-    callback_url: str | None = None
+    callback_url: Optional[str] = None  
 
 class PayloadUpdate(BaseModel):
     data: Optional[dict] = None
