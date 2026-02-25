@@ -3,7 +3,7 @@ from sqlalchemy import Boolean, Column, Integer, String, ForeignKey, func
 from datetime import datetime
 from sqlalchemy.orm import relationship
 from ..database.config import Base
-
+from typing import Optional
 # creating the tables in the database
 
 class Project(Base):
@@ -17,12 +17,12 @@ class Project(Base):
 
 class ProjectCreate(BaseModel):
     name: str
-    description: str
+    description: Optional[str] = None
 
 class ProjectUpdate(BaseModel):
     id: int
-    name: str | None = None
-    description: str | None = None
+    name: Optional[str] = None
+    description: Optional[str] = None
 
 class ProjectDelete(BaseModel):
     id: int
@@ -30,7 +30,7 @@ class ProjectDelete(BaseModel):
 class ProjectOutput(BaseModel):
     id: int
     name: str
-    description: str
+    description: Optional[str] = None
 
     class Config:
              model_config = ConfigDict(from_attributes=True)

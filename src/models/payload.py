@@ -3,6 +3,7 @@ from pydantic  import BaseModel, ConfigDict
 from ..constants import SAEnum, ProcessStatus
 
 from ..database.config import Base
+from typing import Optional
 
 class Payload(Base):
     __tablename__="payload"
@@ -26,8 +27,10 @@ class PayloadCreate(BaseModel):
     callback_url: str | None = None
 
 class PayloadUpdate(BaseModel):
-    data: dict | None = None
-    prompt_id: int | None = None
+    data: Optional[dict] = None
+    prompt_id: Optional[int] = None
+    status: Optional[ProcessStatus] = None
+    callback_url: Optional[str] = None
 
 class PayloadDelete(BaseModel):
     id: int 

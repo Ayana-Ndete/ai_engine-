@@ -1,6 +1,6 @@
 
 import datetime
-
+from typing import Optional
 from pydantic  import BaseModel, ConfigDict
 from sqlalchemy import  Boolean, Column, ForeignKey, Integer, String,Integer, func
 from sqlalchemy.orm import relationship
@@ -29,7 +29,8 @@ class PromptCreate(BaseModel):
 
 class PromptUpdate(BaseModel):
     name: str
-    description: str | None = None
+    description: Optional[str] = None
+    output_format: Optional[dict] = None
     project_id: int
     data: str  
 
@@ -39,8 +40,8 @@ class PromptDelete(BaseModel):
 class PromptOutput(BaseModel):
     id: int
     name:str
-    description: str | None = None
-    output_format: dict
+    description: Optional[str] = None
+    output_format: Optional[dict] = None
     project_id: int
     data: str
     
