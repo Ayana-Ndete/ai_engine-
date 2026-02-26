@@ -32,6 +32,16 @@ def callback(payload: dict, db: Session = Depends(get_db)):
     return {"status": "ok"}
 
 
+@router.get("/{domain}/{operation}")
+def read(domain:str, operation:str, db:Session = Depends(get_db)):
+    if domain == "project" and operation == "load":
+        return read_project(db)
+    elif domain == "prompt" and operation == "load":
+        return read_prompts(db)
+    elif domain == "payload" and operation == "load":
+        return read_payloads(db)
+    else:
+        raise HTTPException(status_code = 400 , detail = f"invalid domain {domain} or operation {operation}")
 
 @router.post("/{domain}/{operation}")
 def setup(domain:str, operation:str, payload:dict, db:Session = Depends(get_db)):
@@ -48,8 +58,7 @@ def setup(domain:str, operation:str, payload:dict, db:Session = Depends(get_db))
             return search_payload(db, payload)
         elif operation == "find":
             return find_payload(db, payload) 
-        elif operation == "load":   
-            return read_project(db)
+
         else:
             raise HTTPException(status_code = 400 , detail = f"invalid operation {operation} for domain {domain}")
     
@@ -66,8 +75,7 @@ def setup(domain:str, operation:str, payload:dict, db:Session = Depends(get_db))
             return search_payload(db, payload)
         elif operation == "find":
             return find_payload(db, payload)
-        elif operation == "load":   
-            return read_prompts(db)
+
         else:
             raise HTTPException(status_code = 400 , detail = f"invalid operation {operation} for domain {domain}")
     
@@ -82,8 +90,7 @@ def setup(domain:str, operation:str, payload:dict, db:Session = Depends(get_db))
             return search_payload(db, payload)
         elif operation == "find":
             return find_payload(db, payload)
-        elif operation == "load":   
-            return read_payloads(db)
+
         else:
             raise HTTPException(status_code = 400 , detail = f"invalid operation {operation} for domain {domain}")
     
