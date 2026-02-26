@@ -2,6 +2,8 @@
 from enum import Enum
 from fastapi import APIRouter, Depends, HTTPException 
 from sqlalchemy.orm import Session
+
+from src.services.load import read_payloads, read_project, read_prompts
 from ..models.audit import Audit
 from ..models.prompt import Prompt  , PromptOutput
 from ..models.project import Project  , ProjectOutput
@@ -29,21 +31,6 @@ def callback(payload: dict, db: Session = Depends(get_db)):
             db.commit()
     return {"status": "ok"}
 
-@router.get("/audits")
-def get_audits(db:Session = Depends(get_db)):
-    return db.query(Audit).all()
-
-@router.get("/projects", response_model = list[ProjectOutput])
-def read_project(db:Session = Depends(get_db)):
-    return db.query(Project).all()
-
-@router.get("/prompts" , response_model = list[PromptOutput])
-def read_prompts(db:Session= Depends(get_db)):
-    return db.query(Prompt).all()
-
-@router.get("/payloads", response_model = list[PayloadOutput])
-def read_payloads(db:Session = Depends(get_db)):
-    return db.query(Payload).all()
 
 
 @router.post("/{domain}/{operation}")
@@ -60,7 +47,9 @@ def setup(domain:str, operation:str, payload:dict, db:Session = Depends(get_db))
         elif operation == "search":
             return search_payload(db, payload)
         elif operation == "find":
-            return find_payload(db, payload)    
+            return find_payload(db, payload) 
+        elif operation == "load":   
+            return read_project(db)
         else:
             raise HTTPException(status_code = 400 , detail = f"invalid operation {operation} for domain {domain}")
     
@@ -77,6 +66,8 @@ def setup(domain:str, operation:str, payload:dict, db:Session = Depends(get_db))
             return search_payload(db, payload)
         elif operation == "find":
             return find_payload(db, payload)
+        elif operation == "load":   
+            return read_prompts(db)
         else:
             raise HTTPException(status_code = 400 , detail = f"invalid operation {operation} for domain {domain}")
     
@@ -91,6 +82,8 @@ def setup(domain:str, operation:str, payload:dict, db:Session = Depends(get_db))
             return search_payload(db, payload)
         elif operation == "find":
             return find_payload(db, payload)
+        elif operation == "load":   
+            return read_payloads(db)
         else:
             raise HTTPException(status_code = 400 , detail = f"invalid operation {operation} for domain {domain}")
     
