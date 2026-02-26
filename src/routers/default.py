@@ -3,7 +3,7 @@ from enum import Enum
 from fastapi import APIRouter, Depends, HTTPException 
 from sqlalchemy.orm import Session
 
-from src.services.load import read_payloads, read_project, read_prompts
+from src.services.load import read_payloads, read_project, read_prompts , get_audits
 from ..models.audit import Audit
 from ..models.prompt import Prompt  , PromptOutput
 from ..models.project import Project  , ProjectOutput
@@ -40,6 +40,8 @@ def read(domain:str, operation:str, db:Session = Depends(get_db)):
         return read_prompts(db)
     elif domain == "payload" and operation == "load":
         return read_payloads(db)
+    elif domain == "audit"  and operation == "load":
+        return get_audits(db)
     else:
         raise HTTPException(status_code = 400 , detail = f"invalid domain {domain} or operation {operation}")
 
